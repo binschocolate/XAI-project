@@ -169,6 +169,19 @@
 - 보조: 점수 변동은 Grad-CAM·RISE·LIME·SmoothGrad × 두 arch × 세 지표 모두 의존도와 함께 증가 (3/3). aligned MIF 순위 민감도도 두 arch 모두 증가 (3/3, 구간 0 제외).
   LIF 는 R18 감소 / R50 섞임 → 판정: **점수 수준·특정 조건(aligned, MIF)에서만 나타나는 효과**
 
+### Train-set donor 통제 (실험 A) · 기존 결과 재계산 (분석 B) (ariel, kms78299, 12/07)
+> 설계(실행 전 고정) `docs/DONOR_CONTROL_DESIGN.md` · 결과 [`results/donor_control/README.md`](../results/donor_control/README.md), [`results/reanalysis/README.md`](../results/reanalysis/README.md). **추가 실험, 기존 결과는 그대로.**
+
+- A: 모델 12개 × 기법 4개, 지운 patch 를 학습 이미지 donor 로 채우되 배경 같음/반대 × class 같음/다름 + 무작위, 이미지당 4장 평균. 기존 1장 donor 재현 차 0
+- (2) 배경 효과 **지지**: Random MIF Δ_shortcut − Δ_clean R18 +0.110 [0.096, 0.125], R50 +0.068 [0.055, 0.082], 두 arch 3/3. clean 은 Δ ≈ 0. aligned 에서 크고 conflicting 은 음수
+- 보조: donor class(새) 효과 Δ_cls 가 더 큼 (clean ≈ 0.23, shortcut 0.07–0.11)
+- (3) 역전 감소 **판정 불가**: 같은 class donor 가 기법 간 SRG 차이를 없앰 (변별력 부족 12/12). class 다른 두 조건의 역전 수는 배경 같음 8/12 = 반대 8/12 (기술 통계)
+- (4) donor 1장 잡음: 순위 차이 0/12 → 1장 결과 순위 유지
+- 한계: donor 중 학습 split 비율 clean ≈ 0.58 vs shortcut ≈ 0.20
+- B1: MIF 점수 SD 는 ρ 와 함께 커지나 Random 을 뺀 MRG 에서는 대부분 ≈ 1배 (IG 만 증가)
+- B2: 동점 처리 후 확정 역전은 aligned MIF 에서만 ρ 와 함께 증가 (기존 ρ 수준 결론과 같음)
+- B3: 상위 20% patch 의 새 비율 lift 가 ρ 가 높을수록 5기법 × 2 arch 모두 감소 (seed 3/3). RISE R18 ρ 0.99 는 우연 수준 1.03
+
 ## 실행 기록 (Slurm job)
 
 | 날짜 | job ID | 내용 | 결과 / 메모 |
@@ -192,6 +205,7 @@
 | 11/24 | 499638, 499649, 499669 (ariel, 분할 제출) | H3 본 실행 6쌍 (실험 A·B, H3-2) | **완료** |
 | 11/25 | 501640 (smoke), 501641 (ariel) | 기법 확장: SmoothGrad·LIME attribution + 6개 기법 faithfulness (모델 12개) | 정상 종료 |
 | 11/25 | 501842 (smoke), 501850 (ariel) | ρ 0.75·0.99 새 모델 12개: 학습 + SRI + attribution 6종 + faithfulness 6종 | 정상 종료 |
+| 12/07 | 514468 (smoke), 514537 (ariel) | Train-set donor 통제 (모델 12개 × 조건 5 × donor 4장) | 정상 종료 (R18 ~16분·R50 ~44분/모델) |
 
 ## 이슈 / 메모
 - Seraph GPU 노드: pypi/pytorch는 접속되지만 nlp.stanford.edu는 DNS 실패. 데이터는 Mac에서 받아 `scp ... moana:`로 업로드함. → 절차를 [`DATASET.md`](DATASET.md)와 `scripts/prepare_data_local.sh`로 정리 (11/19)

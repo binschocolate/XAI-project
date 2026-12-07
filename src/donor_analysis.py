@@ -186,7 +186,7 @@ def main():
                     rs, rc = run_of.get((arch, "shortcut", s)), run_of.get((arch, "clean", s))
                     if rs is None or rc is None:
                         continue
-                    get = lambda rr: be.query("run==@rr and scope==@sc and method==@m").iloc[0]
+                    get = lambda rr, sc=sc, m=m: be[(be.run == rr) & (be.scope == sc) & (be.method == m)].iloc[0]
                     dS, dC = get(rs).delta_bg, get(rc).delta_bg
                     bt = DB[rs][sc][:, mi] - DB[rc][sc][:, mi]
                     lo, hi = ci(bt)
