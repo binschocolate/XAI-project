@@ -1,0 +1,126 @@
+# 실험 A 입력 검증
+
+- PASS: run 수 = 12 (기대 12)
+- PASS: [resnet18_rho050_seed0] (img, method, cond, k) 중복 없음
+- PASS: [resnet18_rho050_seed0] 행 수 64000 = 800×4×5×4
+- PASS: [resnet18_rho050_seed0] 누락 없음
+- PASS: [resnet18_rho050_seed0] donor = donors.csv
+- PASS: [resnet18_rho050_seed0] MIF 범위 [0.006, 1.000]
+- PASS: [resnet18_rho050_seed0] LIF 범위 [0.006, 1.000]
+- PASS: [resnet18_rho050_seed0] 곡선 시작점 vs 원본 예측 확률 최대 차 0.0024 (허용 0.02)
+- PASS: [resnet18_rho050_seed0] target = 원본 예측 class
+- PASS: [resnet18_rho050_seed0] 기존 1장 donor 재현: 기존 trainset MIF AUC 와 최대 차 0.0000 (허용 0.02)
+- PASS: [resnet18_rho050_seed0] 기존 baseline 결과 대응
+- PASS: [resnet18_rho050_seed1] (img, method, cond, k) 중복 없음
+- PASS: [resnet18_rho050_seed1] 행 수 64000 = 800×4×5×4
+- PASS: [resnet18_rho050_seed1] 누락 없음
+- PASS: [resnet18_rho050_seed1] donor = donors.csv
+- PASS: [resnet18_rho050_seed1] MIF 범위 [0.006, 1.000]
+- PASS: [resnet18_rho050_seed1] LIF 범위 [0.009, 1.000]
+- PASS: [resnet18_rho050_seed1] 곡선 시작점 vs 원본 예측 확률 최대 차 0.0025 (허용 0.02)
+- PASS: [resnet18_rho050_seed1] target = 원본 예측 class
+- PASS: [resnet18_rho050_seed1] 기존 1장 donor 재현: 기존 trainset MIF AUC 와 최대 차 0.0000 (허용 0.02)
+- PASS: [resnet18_rho050_seed1] 기존 baseline 결과 대응
+- PASS: [resnet18_rho050_seed2] (img, method, cond, k) 중복 없음
+- PASS: [resnet18_rho050_seed2] 행 수 64000 = 800×4×5×4
+- PASS: [resnet18_rho050_seed2] 누락 없음
+- PASS: [resnet18_rho050_seed2] donor = donors.csv
+- PASS: [resnet18_rho050_seed2] MIF 범위 [0.006, 1.000]
+- PASS: [resnet18_rho050_seed2] LIF 범위 [0.008, 1.000]
+- PASS: [resnet18_rho050_seed2] 곡선 시작점 vs 원본 예측 확률 최대 차 0.0049 (허용 0.02)
+- PASS: [resnet18_rho050_seed2] target = 원본 예측 class
+- PASS: [resnet18_rho050_seed2] 기존 1장 donor 재현: 기존 trainset MIF AUC 와 최대 차 0.0000 (허용 0.02)
+- PASS: [resnet18_rho050_seed2] 기존 baseline 결과 대응
+- PASS: [resnet18_rho095_seed0] (img, method, cond, k) 중복 없음
+- PASS: [resnet18_rho095_seed0] 행 수 64000 = 800×4×5×4
+- PASS: [resnet18_rho095_seed0] 누락 없음
+- PASS: [resnet18_rho095_seed0] donor = donors.csv
+- PASS: [resnet18_rho095_seed0] MIF 범위 [0.006, 1.000]
+- PASS: [resnet18_rho095_seed0] LIF 범위 [0.008, 1.000]
+- PASS: [resnet18_rho095_seed0] 곡선 시작점 vs 원본 예측 확률 최대 차 0.0023 (허용 0.02)
+- PASS: [resnet18_rho095_seed0] target = 원본 예측 class
+- PASS: [resnet18_rho095_seed0] 기존 1장 donor 재현: 기존 trainset MIF AUC 와 최대 차 0.0000 (허용 0.02)
+- PASS: [resnet18_rho095_seed0] 기존 baseline 결과 대응
+- PASS: [resnet18_rho095_seed1] (img, method, cond, k) 중복 없음
+- PASS: [resnet18_rho095_seed1] 행 수 64000 = 800×4×5×4
+- PASS: [resnet18_rho095_seed1] 누락 없음
+- PASS: [resnet18_rho095_seed1] donor = donors.csv
+- PASS: [resnet18_rho095_seed1] MIF 범위 [0.005, 1.000]
+- PASS: [resnet18_rho095_seed1] LIF 범위 [0.007, 1.000]
+- PASS: [resnet18_rho095_seed1] 곡선 시작점 vs 원본 예측 확률 최대 차 0.0031 (허용 0.02)
+- PASS: [resnet18_rho095_seed1] target = 원본 예측 class
+- PASS: [resnet18_rho095_seed1] 기존 1장 donor 재현: 기존 trainset MIF AUC 와 최대 차 0.0000 (허용 0.02)
+- PASS: [resnet18_rho095_seed1] 기존 baseline 결과 대응
+- PASS: [resnet18_rho095_seed2] (img, method, cond, k) 중복 없음
+- PASS: [resnet18_rho095_seed2] 행 수 64000 = 800×4×5×4
+- PASS: [resnet18_rho095_seed2] 누락 없음
+- PASS: [resnet18_rho095_seed2] donor = donors.csv
+- PASS: [resnet18_rho095_seed2] MIF 범위 [0.006, 1.000]
+- PASS: [resnet18_rho095_seed2] LIF 범위 [0.007, 1.000]
+- PASS: [resnet18_rho095_seed2] 곡선 시작점 vs 원본 예측 확률 최대 차 0.0029 (허용 0.02)
+- PASS: [resnet18_rho095_seed2] target = 원본 예측 class
+- PASS: [resnet18_rho095_seed2] 기존 1장 donor 재현: 기존 trainset MIF AUC 와 최대 차 0.0000 (허용 0.02)
+- PASS: [resnet18_rho095_seed2] 기존 baseline 결과 대응
+- PASS: [resnet50_rho050_seed0] (img, method, cond, k) 중복 없음
+- PASS: [resnet50_rho050_seed0] 행 수 64000 = 800×4×5×4
+- PASS: [resnet50_rho050_seed0] 누락 없음
+- PASS: [resnet50_rho050_seed0] donor = donors.csv
+- PASS: [resnet50_rho050_seed0] MIF 범위 [0.005, 1.000]
+- PASS: [resnet50_rho050_seed0] LIF 범위 [0.009, 1.000]
+- PASS: [resnet50_rho050_seed0] 곡선 시작점 vs 원본 예측 확률 최대 차 0.0045 (허용 0.02)
+- PASS: [resnet50_rho050_seed0] target = 원본 예측 class
+- PASS: [resnet50_rho050_seed0] 기존 1장 donor 재현: 기존 trainset MIF AUC 와 최대 차 0.0000 (허용 0.02)
+- PASS: [resnet50_rho050_seed0] 기존 baseline 결과 대응
+- PASS: [resnet50_rho050_seed1] (img, method, cond, k) 중복 없음
+- PASS: [resnet50_rho050_seed1] 행 수 64000 = 800×4×5×4
+- PASS: [resnet50_rho050_seed1] 누락 없음
+- PASS: [resnet50_rho050_seed1] donor = donors.csv
+- PASS: [resnet50_rho050_seed1] MIF 범위 [0.006, 1.000]
+- PASS: [resnet50_rho050_seed1] LIF 범위 [0.009, 1.000]
+- PASS: [resnet50_rho050_seed1] 곡선 시작점 vs 원본 예측 확률 최대 차 0.0047 (허용 0.02)
+- PASS: [resnet50_rho050_seed1] target = 원본 예측 class
+- PASS: [resnet50_rho050_seed1] 기존 1장 donor 재현: 기존 trainset MIF AUC 와 최대 차 0.0000 (허용 0.02)
+- PASS: [resnet50_rho050_seed1] 기존 baseline 결과 대응
+- PASS: [resnet50_rho050_seed2] (img, method, cond, k) 중복 없음
+- PASS: [resnet50_rho050_seed2] 행 수 64000 = 800×4×5×4
+- PASS: [resnet50_rho050_seed2] 누락 없음
+- PASS: [resnet50_rho050_seed2] donor = donors.csv
+- PASS: [resnet50_rho050_seed2] MIF 범위 [0.006, 1.000]
+- PASS: [resnet50_rho050_seed2] LIF 범위 [0.010, 1.000]
+- PASS: [resnet50_rho050_seed2] 곡선 시작점 vs 원본 예측 확률 최대 차 0.0072 (허용 0.02)
+- PASS: [resnet50_rho050_seed2] target = 원본 예측 class
+- PASS: [resnet50_rho050_seed2] 기존 1장 donor 재현: 기존 trainset MIF AUC 와 최대 차 0.0000 (허용 0.02)
+- PASS: [resnet50_rho050_seed2] 기존 baseline 결과 대응
+- PASS: [resnet50_rho095_seed0] (img, method, cond, k) 중복 없음
+- PASS: [resnet50_rho095_seed0] 행 수 64000 = 800×4×5×4
+- PASS: [resnet50_rho095_seed0] 누락 없음
+- PASS: [resnet50_rho095_seed0] donor = donors.csv
+- PASS: [resnet50_rho095_seed0] MIF 범위 [0.005, 1.000]
+- PASS: [resnet50_rho095_seed0] LIF 범위 [0.006, 1.000]
+- PASS: [resnet50_rho095_seed0] 곡선 시작점 vs 원본 예측 확률 최대 차 0.0039 (허용 0.02)
+- PASS: [resnet50_rho095_seed0] target = 원본 예측 class
+- PASS: [resnet50_rho095_seed0] 기존 1장 donor 재현: 기존 trainset MIF AUC 와 최대 차 0.0000 (허용 0.02)
+- PASS: [resnet50_rho095_seed0] 기존 baseline 결과 대응
+- PASS: [resnet50_rho095_seed1] (img, method, cond, k) 중복 없음
+- PASS: [resnet50_rho095_seed1] 행 수 64000 = 800×4×5×4
+- PASS: [resnet50_rho095_seed1] 누락 없음
+- PASS: [resnet50_rho095_seed1] donor = donors.csv
+- PASS: [resnet50_rho095_seed1] MIF 범위 [0.005, 1.000]
+- PASS: [resnet50_rho095_seed1] LIF 범위 [0.007, 1.000]
+- PASS: [resnet50_rho095_seed1] 곡선 시작점 vs 원본 예측 확률 최대 차 0.0034 (허용 0.02)
+- PASS: [resnet50_rho095_seed1] target = 원본 예측 class
+- PASS: [resnet50_rho095_seed1] 기존 1장 donor 재현: 기존 trainset MIF AUC 와 최대 차 0.0000 (허용 0.02)
+- PASS: [resnet50_rho095_seed1] 기존 baseline 결과 대응
+- PASS: [resnet50_rho095_seed2] (img, method, cond, k) 중복 없음
+- PASS: [resnet50_rho095_seed2] 행 수 64000 = 800×4×5×4
+- PASS: [resnet50_rho095_seed2] 누락 없음
+- PASS: [resnet50_rho095_seed2] donor = donors.csv
+- PASS: [resnet50_rho095_seed2] MIF 범위 [0.005, 1.000]
+- PASS: [resnet50_rho095_seed2] LIF 범위 [0.008, 1.000]
+- PASS: [resnet50_rho095_seed2] 곡선 시작점 vs 원본 예측 확률 최대 차 0.0031 (허용 0.02)
+- PASS: [resnet50_rho095_seed2] target = 원본 예측 class
+- PASS: [resnet50_rho095_seed2] 기존 1장 donor 재현: 기존 trainset MIF AUC 와 최대 차 0.0000 (허용 0.02)
+- PASS: [resnet50_rho095_seed2] 기존 baseline 결과 대응
+- PASS: 12개 run 의 이미지 목록 동일
+
+**결과: 모두 통과**

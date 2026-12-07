@@ -1,0 +1,62 @@
+# 분석 B 입력·재현 검증
+
+- PASS: [resnet18_rho050_seed0] attribution meta 순서 = test_xai800
+- PASS: [resnet18_rho050_seed0] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet18_rho050_seed1] attribution meta 순서 = test_xai800
+- PASS: [resnet18_rho050_seed1] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet18_rho050_seed2] attribution meta 순서 = test_xai800
+- PASS: [resnet18_rho050_seed2] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet18_rho075_seed0] attribution meta 순서 = test_xai800
+- PASS: [resnet18_rho075_seed0] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet18_rho075_seed1] attribution meta 순서 = test_xai800
+- PASS: [resnet18_rho075_seed1] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet18_rho075_seed2] attribution meta 순서 = test_xai800
+- PASS: [resnet18_rho075_seed2] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet18_rho095_seed0] attribution meta 순서 = test_xai800
+- PASS: [resnet18_rho095_seed0] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet18_rho095_seed1] attribution meta 순서 = test_xai800
+- PASS: [resnet18_rho095_seed1] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet18_rho095_seed2] attribution meta 순서 = test_xai800
+- PASS: [resnet18_rho095_seed2] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet18_rho099_seed0] attribution meta 순서 = test_xai800
+- PASS: [resnet18_rho099_seed0] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet18_rho099_seed1] attribution meta 순서 = test_xai800
+- PASS: [resnet18_rho099_seed1] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet18_rho099_seed2] attribution meta 순서 = test_xai800
+- PASS: [resnet18_rho099_seed2] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet50_rho050_seed0] attribution meta 순서 = test_xai800
+- PASS: [resnet50_rho050_seed0] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet50_rho050_seed1] attribution meta 순서 = test_xai800
+- PASS: [resnet50_rho050_seed1] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet50_rho050_seed2] attribution meta 순서 = test_xai800
+- PASS: [resnet50_rho050_seed2] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet50_rho075_seed0] attribution meta 순서 = test_xai800
+- PASS: [resnet50_rho075_seed0] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet50_rho075_seed1] attribution meta 순서 = test_xai800
+- PASS: [resnet50_rho075_seed1] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet50_rho075_seed2] attribution meta 순서 = test_xai800
+- PASS: [resnet50_rho075_seed2] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet50_rho095_seed0] attribution meta 순서 = test_xai800
+- PASS: [resnet50_rho095_seed0] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet50_rho095_seed1] attribution meta 순서 = test_xai800
+- PASS: [resnet50_rho095_seed1] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet50_rho095_seed2] attribution meta 순서 = test_xai800
+- PASS: [resnet50_rho095_seed2] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet50_rho099_seed0] attribution meta 순서 = test_xai800
+- PASS: [resnet50_rho099_seed0] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet50_rho099_seed1] attribution meta 순서 = test_xai800
+- PASS: [resnet50_rho099_seed1] auc.csv 800×6×5 완전, 중복 없음
+- PASS: [resnet50_rho099_seed2] attribution meta 순서 = test_xai800
+- PASS: [resnet50_rho099_seed2] auc.csv 800×6×5 완전, 중복 없음
+- PASS: B1 (b) 기법별 MIF SD = results/analysis/score_variation.csv (336행, 최대 차 9.7e-17)
+- PASS: B1 (b) 기법별 MIF SD = results/methods_ext/analysis/score_variation.csv (504행, 최대 차 9.7e-17)
+- PASS: B2 쌍 차이·구간 = results/analysis/method_pair_differences.csv (360행, 최대 차 9.9e-17)
+- PASS: B2 쌍 차이·구간 = results/methods_ext/analysis/method_pair_differences.csv (1200행, 최대 차 1.0e-16)
+- PASS: B2 기존 역전(점추정 부호 변화) = methods_ext sign_changes_across_baselines (240행)
+- PASS: B2 동점 처리 없는 S = rho_levels per_run.csv S (288행, 최대 차 2.2e-16)
+- PASS: B3 mask 파일명 순서 = test_xai800
+- PASS: B3 우연 수준 = patch 비율 평균 = 새 픽셀 비율
+- PASS: B3 상위 39칸 = faithfulness patch_orders 의 상위 39칸 (이미지 일부 직접 대조, assert)
+- INFO: B3 Random lift 범위 [0.990, 0.990] (≈1 이어야 함)
+
+**결과: 모두 통과**
