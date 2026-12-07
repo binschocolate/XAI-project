@@ -1,5 +1,7 @@
 # Train-set donor 통제 실험 (A) + 기존 결과 재분석 (B) (2026-12-07, 실행 전에 고정)
 
+> 2026-12-07 보완 (실행 전, 결과 보기 전): (3) 주 판정 지표를 SRG 로, MIF 는 보조. 판정 불가 규칙 추가. 보조 지표 Δ_cls 추가
+
 ## 왜 하나
 기존 분석에서 순위 역전과 SRG 불안정은 거의 모두 **Train-set baseline** 에서 나왔다 (단계 7–9, H3-1 실험 A).
 Train-set baseline 은 지운 자리를 이미지마다 무작위 다른 이미지 1장(donor)의 같은 위치 픽셀로 채운다.
@@ -54,7 +56,9 @@ donor 는 고정이므로 **구간에 donor 추출 불확실성은 들어가지 
      **양수 = 반대 배경 donor 가 예측을 더 떨어뜨림**
    - **주 지표: Random 순서 MIF 의 Δ** (scope = all). 기법별 Δ, class 조건별 Δ, aligned/conflicting 은 보조
    - 비교량: Δ_shortcut − Δ_clean (같은 arch·seed 쌍), arch 평균의 bootstrap 95% 구간
-3. **Grad-CAM↔RISE 등 순위 역전 (MIF, SRG)** — 아래 "역전 판정 규칙"으로 센다
+   - **보조 지표 Δ_cls** = MIF(class 같음) − MIF(class 다름), Random 순서 MIF, 배경 같음 / 반대 각각 계산.
+     clean/shortcut × arch × seed 로 보고 (scope all / aligned / conflicting). **판정에는 쓰지 않는다**
+3. **Grad-CAM↔RISE 등 순위 역전 (SRG 주, MIF 보조)** — 아래 "역전 판정 규칙"으로 센다
 4. **donor 1장 잡음:** `random_K4` vs 기존 1장 (`outputs/faithfulness` 의 trainset) 의 순위 비교
 
 ### 해석 기준
@@ -74,9 +78,12 @@ donor 는 고정이므로 **구간에 donor 추출 불확실성은 들어가지 
 - **변별력 부족:** 조건마다 기법 간 SRG 차이(3기법 평균 SRG 의 최대 − 최소)를 보고한다. 이 값이 기존 baseline 4종의 같은 값 평균의
   **절반 미만**이면 그 조건(run × scope × 조건)은 "변별력 부족"으로 따로 표시하고 그 조건의 역전은 판정에서 뺀다
   (같은 배경·같은 class donor 는 비슷한 내용이 들어가 곡선이 평평해질 수 있기 때문)
-- 판정 (지표별, scope = all, 12개 run 합산): 변별력 부족을 뺀 뒤 확정 역전이 있는 run 수를 조건별로 센다.
+- **주 판정 지표: SRG** (기존 역전이 SRG 12/12 run, MIF 5/12 run 이었음). **MIF 는 보조** (같은 규칙으로 계산·보고, 판정에는 안 씀)
+- 판정 (scope = all, 12개 run): 변별력 부족을 뺀 뒤 확정 역전이 있는 run 수를 조건별로 센다.
   `bg_same-cls_same` 의 수가 두 반대 배경 조건 **각각보다 2개 이상 적으면** "같은 배경·같은 class donor 에서 역전 감소",
-  아니면 "donor 조건에 따른 역전 차이 없음". 변별력 부족으로 빠진 run 수를 같이 적는다
+  아니면 "donor 조건에 따른 역전 차이 없음". 조건별로 센 run 수(분모)와 변별력 부족으로 빠진 run 수를 같이 적는다
+- **판정 불가:** `bg_same-cls_same` 이 변별력 부족인 run 은 그 run 의 (3) 을 "판정 불가"로 표시하고 위 개수 비교에서 뺀다.
+  판정 가능한 run 이 12개 중 6개 미만이면 (3) 전체를 **"판정 불가"** 로 보고한다 (역전 감소로 해석하지 않음)
 
 **(4) donor 1장 잡음**
 - `random_K4` 와 기존 1장에서 위와 같은 동점 처리. 기법 쌍 중 **두 쪽 모두 구간이 0 을 제외하면서 부호가 반대**인 쌍이 하나라도 있으면 "순위가 다른 run"
