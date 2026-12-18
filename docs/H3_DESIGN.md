@@ -83,4 +83,4 @@ H3-2 를 "예측에 관련 없는 입력 영역을 가렸을 때, shortcut 모�
 - `src/h3_experiment.py` — 실험 A, H3-2 단계 1·2 (GPU, 쌍 단위)
 - 실험 B — 기존 `src/faithfulness.py` 에 oracle map 을 attribution 으로 넣어 실행
 - `src/h3_analysis.py` — 판정표·그림 (CPU)
-- `scripts/ariel/h3.sbatch` — array 6개 (쌍 = arch × seed), 동시 2개
+- 준비, 모델 쌍 6개 실행, 실험 B 평가와 결과 집계 명령은 [마스킹 OOD와 배경 교체](REPRODUCE.md#마스킹-ood와-배경-교체)에 정리했다.
