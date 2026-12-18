@@ -9,12 +9,11 @@ results/
 └── <arch>/                         # resnet18, resnet50
     ├── README.md                   # 요약 표 + 해석 (사람이 작성)
     ├── sri_runs.csv                # run별 지표 (aggregate.py 출력에서 해당 arch만)
-    ├── runs/<arch>_rho<095|050>_seed<k>/
-    │   ├── config.json             # 학습 설정
-    │   ├── train_log.csv           # epoch별 train loss / acc / 그룹별 acc
-    │   ├── metrics.json            # test: avg / 그룹별 / worst-group acc, group gap, SRI
-    │   └── test_preds.csv          # test 5,794장 예측 (p_wb, pred)
-    └── pilot/<run>/                # epoch 수 결정용 pilot (50 epoch, 평가 없음)
+    └── runs/<arch>_rho<095|050>_seed<k>/
+        ├── config.json             # 학습 설정
+        ├── train_log.csv           # epoch별 train loss / acc / 그룹별 acc
+        ├── metrics.json            # test: avg / 그룹별 / worst-group acc, group gap, SRI
+        └── test_preds.csv          # test 5,794장 예측 (p_wb, pred)
 ```
 
 ## git에 올리지 않는 것

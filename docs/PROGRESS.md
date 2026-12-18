@@ -148,17 +148,9 @@
 > 설계(실행 전 고정) `docs/METHODS_EXT_DESIGN.md` · 결과 [`results/methods_ext/README.md`](../results/methods_ext/README.md). **주 결과는 기법 3개 분석 그대로.**
 
 - 목적: 기법 3개 순위 지표가 거칠어 seed 마다 D 부호가 바뀌던 문제 → 기법 5개(순위 쌍 10개)로 해상도를 높여 확인
-- 확인용: 같은 평가 결과에서 기법 3개로 다시 계산한 값이 기존 주 결과와 정확히 일치
 - 기법 성능(SRG): LIME 0.28–0.44 (RISE 와 최상위), SmoothGrad 0.21–0.25 (baseline 에 거의 둔감). LIME 도 Train-set 에서 하락
 - 전체 800장 MIF D: R18 0.00 [−0.07, 0.08], R50 −0.08 [−0.15, 0.05], seed 별 방향 섞임 → **판정: 주 분석(H2) 미지지를 뒷받침**
 - aligned MIF D: R18 +0.39, R50 +0.41, 두 arch 모두 seed 3/3·구간 0 제외 → 기법 3개 때보다 일관되게 재현. SRG 가 더 불안정(G < 0)한 것도 동일
-
-### LIF 지표 확인 (ariel, kms78299, 11/25)
-> 결과 [`results/lif_check/README.md`](../results/lif_check/README.md). 저장된 곡선으로 다시 계산만 함. **주 결과는 그대로.**
-
-- `src/analysis_stage7_9.py` 에 `--metrics` 추가 (기본 `mif srg` 출력은 기존과 동일)
-- LIF 순위 민감도 D: 기법 5개에서 두 arch 모두 전체·aligned·conflicting 음수 (shortcut 순위가 더 안정). 기법 3개는 R18 음수, R50 섞임
-- 점수 변동은 Grad-CAM·RISE 에서 shortcut 이 더 큼 → H2 방향은 지표 선택(MIF/LIF/SRG)에 의존
 
 ### ρ 수준 추가 실험: ρ 0.75 · 0.99 (ariel, kms78299, 11/25)
 > 설계(실행 전 고정) `docs/RHO_LEVELS_DESIGN.md` · 결과 [`results/rho_levels/README.md`](../results/rho_levels/README.md). **추가 실험, 기존 주 분석은 그대로.**

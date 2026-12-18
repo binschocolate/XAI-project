@@ -21,15 +21,6 @@ for d in "$SRC"/models/${ARCH}_rho*_seed*; do
   n=$((n + 1))
 done
 
-for d in "$SRC"/pilot/${ARCH}_rho*_seed*; do
-  [ -d "$d" ] || continue
-  run=$(basename "$d")
-  mkdir -p "$DST/pilot/$run"
-  for f in config.json train_log.csv; do
-    [ -f "$d/$f" ] && cp "$d/$f" "$DST/pilot/$run/"
-  done
-done
-
 # 전체 요약 csv에서 해당 arch 행만 추출
 if [ -f "$SRC/sri_runs.csv" ]; then
   { head -1 "$SRC/sri_runs.csv"; grep "^${ARCH}_" "$SRC/sri_runs.csv" || true; } > "$DST/sri_runs.csv"

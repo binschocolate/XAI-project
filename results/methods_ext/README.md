@@ -8,7 +8,6 @@
 
 ## 파일
 - `analysis/` — 기법 5개 단계 7–9 분석 (`validation_report.md` 171항목 통과, sensitivity, paired_comparison, bootstrap_summary …, 그림)
-- `analysis_3methods_check/` — 같은 평가 결과에서 기법 3개만으로 다시 계산한 확인용 → **기존 주 결과와 정확히 일치**
 - `faithfulness/<run>/` — run 별 6개 기법 faithfulness 요약, `attribution_config/<run>.json` — attribution 설정·소요 시간
 - `figs/vis_smoothgrad_lime_resnet18_{shortcut,clean}_seed0.png` — 예시 map
 - 이미지별 auc.csv·곡선·map 원본은 용량 때문에 ariel `outputs/faithfulness_m6/`, `outputs/attributions/` 에만 있음

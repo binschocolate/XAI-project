@@ -1,6 +1,6 @@
 # ResNet-18: shortcut reliance 검증 (단계 4)
 
-- 날짜: 2026-11-16 · Slurm job: pilot `220250`, 본 학습 `220260`
+- 날짜: 2026-11-16 · Slurm job: `220260`
 - 설정: ImageNet 사전학습 ResNet-18, ERM, SGD (lr 1e-3, momentum 0.9, wd 1e-4), batch 32, augmentation 없음, **30 epoch 고정**, 마지막 checkpoint
 - Train: B안 (train+val pool에서 ρ별 1,678장, seed가 subsample과 초기화를 모두 결정)
 - Test: 공식 test 5,794장 (클래스 안에서 배경 50:50)
@@ -34,10 +34,5 @@
 - 두 모델은 train 크기·클래스 수가 같고 이미지 923장을 공유하므로, 차이는 배경 조합 비율에서 온 것으로 볼 수 있다.
 - clean의 worst-group acc(0.79)가 평균(0.94)보다 낮지만 group gap이 0.016으로 작다 → 배경이 아니라 클래스 난이도/불균형(waterbird 378장 vs landbird 1,300장) 영향으로 보인다.
 
-## Pilot (epoch 수 결정)
-- ρ 0.95 / 0.5 seed 0, 50 epoch, test 평가 없음
-- 두 모델 모두 ~10 epoch에 train acc 1.0, ~20 epoch에 loss ≈ 0.002로 수렴 → 여유를 두고 **30 epoch** 확정
-- epoch당 2–3초 (RTX 3090)
-
 ## 파일
-`runs/`, `pilot/`, `sri_runs.csv`는 Seraph에서 `bash scripts/export_results.sh resnet18`로 채운다.
+`runs/`, `sri_runs.csv`는 Seraph에서 `bash scripts/export_results.sh resnet18`로 채운다.
