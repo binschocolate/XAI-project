@@ -11,16 +11,16 @@
 
 ## 주요 실행
 
-| 날짜 | 작업 | Slurm job | 결과·기록 |
-|---|---|---|---|
-| 11/16–17 | ResNet-18·50 학습 및 SRI 검증 | 220260, 220467 | [R18](../results/resnet18/README.md), [R50](../results/resnet50/README.md) |
-| 11/19 | ariel에서 12개 체크포인트 검증 및 attribution 생성 | 495072, 495107, 495108, 495185 | Seraph와 테스트 예측 일치율 99.4–99.9%. ariel에서 계산한 평가 결과는 같은 환경의 예측값을 사용했습니다. |
-| 11/19–21 | 12개 모델의 faithfulness 평가와 민감도 분석 | 495236, 495252 | [Faithfulness](../results/faithfulness/README.md), [주 분석](../results/analysis/README.md) |
-| 11/23 | Baseline별 OOD 측정 | 498742, 498743 | [OOD 결과](../results/baseline_ood/README.md) |
-| 11/23–24 | 마스킹 적응 추가 학습과 ROAR | 498763, 499566, 499570 | [R18 적응](../results/finetune/README.md), [R18·R50 적응 비교](../results/finetune_r50/README.md), [ROAR](../results/roar/README.md) |
-| 11/24 | 자연 배경 교체 및 H3 후속 실험 | 499638, 499649, 499669 | [H3 결과](../results/h3/README.md) |
-| 11/25 | SmoothGrad·LIME 확장 및 ρ = 0.75·0.99 추가 | 501641, 501850 | [기법 확장](../results/methods_ext/README.md), [ρ 수준별 결과](../results/rho_levels/README.md) |
-| 12/07 | Donor 통제 실험과 24개 모델 재분석 | 514468, 514537 | [Donor 결과](../results/donor_control/README.md), [점수 변동·확정 역전·bird lift](../results/reanalysis/README.md) |
+| 작업 | Slurm job | 결과·기록 |
+|---|---|---|
+| ResNet-18·50 학습 및 SRI 검증 | 220260, 220467 | [R18](../results/resnet18/README.md), [R50](../results/resnet50/README.md) |
+| ariel에서 12개 체크포인트 검증 및 attribution 생성 | 495072, 495107, 495108, 495185 | Seraph와 테스트 예측 일치율 99.4–99.9%. ariel에서 계산한 평가 결과는 같은 환경의 예측값을 사용했습니다. |
+| 12개 모델의 faithfulness 평가와 민감도 분석 | 495236, 495252 | [Faithfulness](../results/faithfulness/README.md), [주 분석](../results/analysis/README.md) |
+| Baseline별 OOD 측정 | 498742, 498743 | [OOD 결과](../results/baseline_ood/README.md) |
+| 마스킹 적응 추가 학습과 ROAR | 498763, 499566, 499570 | [R18 적응](../results/finetune/README.md), [R18·R50 적응 비교](../results/finetune_r50/README.md), [ROAR](../results/roar/README.md) |
+| 자연 배경 교체 및 H3 후속 실험 | 499638, 499649, 499669 | [H3 결과](../results/h3/README.md) |
+| SmoothGrad·LIME 확장 및 ρ = 0.75·0.99 추가 | 501641, 501850 | [기법 확장](../results/methods_ext/README.md), [ρ 수준별 결과](../results/rho_levels/README.md) |
+| Donor 통제 실험과 24개 모델 재분석 | 514468, 514537 | [Donor 결과](../results/donor_control/README.md), [점수 변동·확정 역전·bird lift](../results/reanalysis/README.md) |
 
 ## 실행 중 확인한 사항
 
