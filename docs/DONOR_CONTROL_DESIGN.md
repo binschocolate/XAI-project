@@ -129,6 +129,10 @@ donor 는 고정이므로 **구간에 donor 추출 불확실성은 들어가지 
 
 ---
 
+## 실행과 결과 해석
+
+[Donor 대조 실행 명령](REPRODUCE.md#donor-대조)은 기본 평가 결과에서 donor 목록을 생성하는 단계부터 분석까지 연결한다. 위 사전 기준에서 센 순위 변화는 두 조건에서 기법 쌍 차이의 bootstrap 구간이 0을 제외하고 부호가 반대인 경우다. [결과 설명](../results/donor_control/README.md#donor-1장과-4장-평균)에서 이 판정에 따른 수와 평균 점수 순위 변화 수를 함께 확인할 수 있다.
+
 ## 출력
 - `outputs/donor_control/<run>/{auc.csv, curves.npz, config.json}`, `outputs/donor_control/donors.csv` (git 제외)
 - `results/donor_control/` — CSV, `README.md`(설정, 결과 요약, 한계), `figs/` (x = donor 조건, 기법별 SRG, clean/shortcut 패널, seed 점)

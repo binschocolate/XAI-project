@@ -1,39 +1,17 @@
-# XAI-project (Team 6)
+# Masking Baseline Sensitivity of XAI Evaluation under Shortcut Reliance
 
-설명및신뢰가능한AI 텀프로젝트: **Shortcut 의존도에 따른 masking baseline별 XAI faithfulness 평가의 민감성** (Waterbirds, ResNet-18/50)
+설명 및 신뢰가능한 AI Team 6의 텀프로젝트입니다. Waterbirds 분류 모델이 배경에 의존할수록, 이미지 일부를 가릴 때 사용하는 masking baseline의 선택이 XAI 평가를 얼마나 흔드는지 조사했습니다.
 
-## 문서
-- [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md): 연구 질문, 피드백 반영, 실험 설계, 일정
-- [`docs/DATASET.md`](docs/DATASET.md): **데이터셋 다운로드·업로드 방법 (처음 한 번)**
-- [`docs/PROGRESS.md`](docs/PROGRESS.md): **진행 현황 (작업할 때마다 업데이트)**
-- [`docs/ANALYSIS_SRI.md`](docs/ANALYSIS_SRI.md): 단계 4 분석 (shortcut reliance 검증 결과 해석, 한계, 다음 단계 시사점)
-- `docs/SERAPH_GUIDE.md`: Seraph(moana) 실행 명령 모음. **개인 정보가 들어갈 수 있어 git 제외 (각자 로컬에 보관)**
+학습 이미지에서 새의 클래스와 배경이 일치하는 비율 `ρ`를 0.50, 0.75, 0.95, 0.99로 설정했습니다. ResNet-18과 ResNet-50을 각 조건과 seed 3개에서 학습해 총 24개 모델을 만들었습니다. 평가에는 네 그룹에서 200장씩 뽑은 800장과 다섯 가지 masking baseline을 사용했습니다. 주 비교는 Grad-CAM, Integrated Gradients, RISE의 순위이며, SmoothGrad와 LIME을 추가해 결과를 확인했습니다. 무작위 제거 순서는 대조군으로 사용했습니다.
 
-## 구조
-```
-src/
-  common.py        시드, 전처리, 데이터셋, 모델
-  make_splits.py   B안 train split (rho 0.95 / 0.5, seed 0-2) + test / XAI subset
-  train.py         ERM 학습, 고정 epoch
-  eval_sri.py      test 평가 + SRI (shortcut reliance index)
-  aggregate.py     run별 결과를 표로 정리
-scripts/
-  setup_env.sh     conda env 'xai' 생성
-  prepare_data_local.sh  내 컴퓨터에서 Waterbirds를 받아 Seraph용 tar로 재압축 (docs/DATASET.md)
-  download_data.sh       (사용 중단) Stanford 원 배포처 접속 불가
-  stage_data.sh    tar를 GPU 노드 /local_datasets에 풀기
-  train.sbatch     학습 + SRI 평가 (array 6개)
-  export_results.sh Seraph 결과 중 작은 파일을 results/<arch>/로 복사
-splits/            생성된 split CSV (git으로 공유)
-results/           실험 결과 요약·로그 (git으로 공유, checkpoint 제외) → results/README.md
-logs/              Slurm 로그 (git 제외)
-```
+## 주요 결과
 
-## Seraph 경로
-- 코드: `/data/$USER/repos/XAI-project`
-- 데이터 tar: `/data/$USER/datasets/` → 실행 시 GPU 노드 `/local_datasets/$USER/`에 풀어서 사용
-- 가중치 캐시: `/data/$USER/cache/torch`
-- 결과: `/data/$USER/results/XAI-project/`
-- `models/<arch>_rho<095|050>_seed<k>/`: `config.json`, `train_log.csv`, `final.pt`, `test_preds.csv`, `metrics.json`
-- `sri_runs.csv`, `sri_summary.csv`: 전체 요약
-- git 공유본: `bash scripts/export_results.sh <arch>` → `results/<arch>/`
+- 배경 의존도가 높은 모델에서 여러 기법의 MIF 점수가 baseline에 따라 더 크게 움직였습니다. 같은 baseline의 무작위 제거 점수로 보정한 MRG에서는 이 증가가 대체로 줄었습니다.
+- 전체 800장에서는 순위 민감도가 일관되게 증가하지 않았습니다. 새와 배경이 같은 클래스를 가리키는 aligned 그룹에서는 두 모델 구조 모두에서 shortcut 모델의 순위가 더 민감했습니다.
+- 25% 무작위 마스킹에서 측정한 OOD AUROC의 순서는 관찰된 순위 역전을 설명하지 못했습니다. Donor 대조에서는 배경이 일치할 때 shortcut 모델의 예측이 더 잘 유지됐습니다. 배경을 맞추면 순위 역전이 줄어드는지는 판정할 수 없었습니다.
+
+## 결과와 실행
+
+- [논문 표·그림에 대응하는 결과 파일](results/README.md)
+- [데이터 준비, 학습, faithfulness 평가 및 후속 실험 실행](docs/REPRODUCE.md)
+- [설계 변경과 주요 실행 기록](docs/PROGRESS.md)
